@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://cqfgaalwa7sbr"]
+
+[ext_resource type="Script" uid="uid://hvbg6hkjejiu" path="res://game_menu.gd" id="1_jowre"]
+
+[node name="GameMenu" type="CanvasLayer"]
+script = ExtResource("1_jowre")
+
+[node name="Pause" type="Button" parent="."]
+process_mode = 3
+offset_left = 976.0
+offset_top = 16.0
+offset_right = 1187.0
+offset_bottom = 87.0
+scale = Vector2(0.384238, 0.384238)
+theme_override_colors/font_color = Color(0.580392, 0, 0, 1)
+theme_override_font_sizes/font_size = 45
+text = "PAUSE"
+
+[node name="QuitToMain" type="Button" parent="."]
+offset_left = 1071.0
+offset_top = 16.0
+offset_right = 1220.0
+offset_bottom = 87.0
+scale = Vector2(0.387661, 0.387661)
+theme_override_font_sizes/font_size = 45
+text = "MAIN
+"
+
+[connection signal="pressed" from="Pause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="QuitToMain" to="." method="_on_quit_to_main_pressed"]

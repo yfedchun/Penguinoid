@@ -1,0 +1,93 @@
+[gd_scene load_steps=14 format=3 uid="uid://n87slamutuf0"]
+
+[ext_resource type="Script" uid="uid://cw8m802lk6rhs" path="res://Heart/heart.gd" id="1_hix6h"]
+[ext_resource type="Texture2D" uid="uid://dme68v134xj2t" path="res://assets/heart/heart_transparten.png" id="1_imw3x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hix6h"]
+atlas = ExtResource("1_imw3x")
+region = Rect2(89, 86, 89, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ddy8n"]
+atlas = ExtResource("1_imw3x")
+region = Rect2(178, 86, 89, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wctd6"]
+atlas = ExtResource("1_imw3x")
+region = Rect2(267, 86, 89, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tkmr2"]
+atlas = ExtResource("1_imw3x")
+region = Rect2(356, 86, 89, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yovta"]
+atlas = ExtResource("1_imw3x")
+region = Rect2(0, 86, 89, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kt122"]
+atlas = ExtResource("1_imw3x")
+region = Rect2(89, 86, 89, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yc3ke"]
+atlas = ExtResource("1_imw3x")
+region = Rect2(178, 86, 89, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ys4d"]
+atlas = ExtResource("1_imw3x")
+region = Rect2(267, 86, 89, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6ud6"]
+atlas = ExtResource("1_imw3x")
+region = Rect2(356, 86, 89, 86)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_60jon"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hix6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ddy8n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wctd6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkmr2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yovta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kt122")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yc3ke")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ys4d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6ud6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_imw3x"]
+radius = 28.0
+
+[node name="Heart" type="Area2D"]
+script = ExtResource("1_hix6h")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 0)
+sprite_frames = SubResource("SpriteFrames_60jon")
+autoplay = "default"
+frame_progress = 0.742396
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 0)
+shape = SubResource("CircleShape2D_imw3x")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
